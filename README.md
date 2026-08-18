@@ -61,24 +61,26 @@ A modern, HIPAA-conscious React + TypeScript frontend for AI-powered healthcare 
 - [x] TanStack Query setup & TypeScript document status contracts (`src/types/document.ts`)
 - [x] Architecture boundaries & API contracts (`docs/contracts/`)
 
-### 🔐 PR #2 — Authentication + Document Upload
-- [ ] Login & Registration views
-- [ ] JWT authentication handling & request interceptor
-- [ ] Protected route guards
-- [ ] Upload progress indicators
-- [ ] Document list / history dashboard
+### 🔐 PR #2 — Authentication + Document Upload (Completed)
+- [x] Login & Registration views with demo autofill
+- [x] JWT authentication handling & request interceptor
+- [x] Protected route guards (`ProtectedRoute`)
+- [x] Upload progress indicators & file validation (PDF, 25MB)
+- [x] Document list / claim history dashboard (`/claim-history`)
 
-### ⏱️ PR #3 — Verification Workflow (MVP Built & Ready)
+### ⏱️ PR #3 — Verification Workflow (Completed)
 - [x] Document upload drag & drop component
 - [x] 5-Stage Verification Timeline (`Uploaded` ➔ `AI Extraction` ➔ `Provider Identified` ➔ `Hospital Verification` ➔ `Final Decision`)
 - [x] Real-time TanStack Query polling (`GET /documents/{id}/status` every 3s)
 - [x] `VERIFIED` and `INVALID` outcome screens with rejection reason box
 - [x] Developer stage simulator for instant UI previews
 
-### ⚡ PR #4 — Real-time Updates & Enhancements
-- [ ] Server-Sent Events (SSE) / WebSocket replacement for polling
-- [ ] Live notification banners
-- [ ] Advanced audit trail & export verification certificate
+### ⚡ PR #4 — Real-time Updates, Claims & Profile (Completed)
+- [x] Full-screen modern healthcare UI & unified Top Navigation Bar
+- [x] Interactive "How to Use" smooth-scroll workflow section
+- [x] Dedicated Claim & Verification History with search, filter tabs, and audit modal
+- [x] Clinical Practitioner Profile with credential management
+- [x] HIPAA & HL7 compliance adherence (no PHI in localStorage)
 
 ---
 

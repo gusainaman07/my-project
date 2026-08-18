@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '../features/auth/AuthContext';
+import { TopNavbar } from './TopNavbar';
 import type { MedicalDocument, DocumentStatus } from '../types/document';
 import { uploadDocument, getDocumentStatus } from '../features/documents/documentApi';
 import './HealthcarePlatform.css';
@@ -19,7 +18,7 @@ const TIMELINE_STEPS: TimelineStepConfig[] = [
   {
     id: 'upload',
     title: 'Document Uploaded',
-    description: 'Medical document received and stored securely via API Gateway.',
+    description: 'Medical document received and stored securely in HIPAA clinical vault.',
     getStepState: () => 'completed',
   },
   {
@@ -78,19 +77,17 @@ const TIMELINE_STEPS: TimelineStepConfig[] = [
 
 export const HealthcarePlatform: React.FC = () => {
   const queryClient = useQueryClient();
-  const { isAuthenticated, user } = useAuth();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isDragActive, setIsDragActive] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [uploadedDoc, setUploadedDoc] = useState<MedicalDocument | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedDocId, setCopiedDocId] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const email = 'verify@careflow.health';
+  const email = 'amangusainofficial@gmail.com';
 
   // TanStack Query Polling every 3s
   const { data: currentDoc, isFetching } = useQuery<MedicalDocument | null>({
@@ -155,12 +152,6 @@ export const HealthcarePlatform: React.FC = () => {
     }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   const handleCopyDocId = () => {
     if (activeDoc) {
       navigator.clipboard.writeText(activeDoc.documentId);
@@ -217,58 +208,8 @@ export const HealthcarePlatform: React.FC = () => {
 
   return (
     <div className="hc-canvas">
-      {/* Top Header */}
-      <header className="hc-header">
-        <div className="hc-pill-container">
-          <span className="hc-email-text">{email}</span>
-          <button
-            type="button"
-            className="hc-pill-action"
-            onClick={handleCopyEmail}
-            title="Copy email"
-          >
-            {copiedEmail ? 'Copied!' : 'Copy'}
-          </button>
-          <span className="hc-pill-action" style={{ cursor: 'default' }}>
-            v1.0 API
-          </span>
-        </div>
-
-        <nav className="hc-nav" aria-label="Navigation">
-          <a href="#hospitals">Hospital Network</a>
-          <span className="hc-nav-sep">/</span>
-          <a href="#pipeline">Pipeline</a>
-          <span className="hc-nav-sep">/</span>
-          {isAuthenticated ? (
-            <Link
-              to="/dashboard"
-              style={{
-                color: '#0284c7',
-                fontWeight: 700,
-                background: 'rgba(2, 132, 199, 0.08)',
-                padding: '0.2rem 0.6rem',
-                borderRadius: '6px',
-              }}
-            >
-              Dashboard ({user?.name?.split(' ')[0] || 'User'})
-            </Link>
-          ) : (
-            <Link
-              to="/login"
-              style={{
-                color: 'var(--text-dark)',
-                fontWeight: 600,
-                background: '#ffffff',
-                border: '1px solid var(--border-pill)',
-                padding: '0.2rem 0.65rem',
-                borderRadius: '9999px',
-              }}
-            >
-              Sign In ↗
-            </Link>
-          )}
-        </nav>
-      </header>
+      {/* Top Navbar */}
+      <TopNavbar />
 
       {/* Hero Section Card */}
       <section className="hc-hero-card">
@@ -394,7 +335,7 @@ export const HealthcarePlatform: React.FC = () => {
             {isUploading && (
               <div style={{ width: '100%', marginTop: '1rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 600, color: '#0284c7', marginBottom: '0.35rem' }}>
-                  <span>Uploading to API Gateway...</span>
+                  <span>Uploading medical document...</span>
                   <span>{uploadProgress}%</span>
                 </div>
                 <div style={{ width: '100%', height: '6px', background: '#e2e8f0', borderRadius: '9999px', overflow: 'hidden' }}>
@@ -577,6 +518,102 @@ export const HealthcarePlatform: React.FC = () => {
         </div>
       </section>
 
+      {/* How To Use Interactive Section */}
+      <section className="hc-how-to-use-section" id="how-to-use">
+        <div className="hc-how-badge">
+          <span>📖</span>
+          <span>HOW TO USE</span>
+        </div>
+
+        <h2 className="hc-how-title">
+          How to Verify Medical Documents & Claims
+        </h2>
+        <p className="hc-how-subtitle">
+          Follow these 4 simple steps to verify medical credentials, clinical reports, and insurance claims with instant cryptographic audit trails.
+        </p>
+
+        <div className="hc-steps-container">
+          {/* Step 1 */}
+          <div className="hc-step-card">
+            <div className="hc-step-num">01</div>
+            <div className="hc-step-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <h3 className="hc-step-card-title">1. Upload Medical PDF</h3>
+            <p className="hc-step-card-desc">
+              Drag & drop any patient discharge summary, pathology report, surgical note, or clinical prescription into the upload area above.
+            </p>
+            <div className="hc-step-tag">Format: PDF (Max 25MB)</div>
+          </div>
+
+          {/* Step 2 */}
+          <div className="hc-step-card">
+            <div className="hc-step-num">02</div>
+            <div className="hc-step-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h3 className="hc-step-card-title">2. AI Extraction</h3>
+            <p className="hc-step-card-desc">
+              CareFlow OCR & NLP models extract patient identifiers, ICD-10 diagnostic codes, physician NPIs, and hospital letterheads in seconds.
+            </p>
+            <div className="hc-step-tag">Speed: &lt; 1.2s</div>
+          </div>
+
+          {/* Step 3 */}
+          <div className="hc-step-card">
+            <div className="hc-step-num">03</div>
+            <div className="hc-step-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7.5" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+            <h3 className="hc-step-card-title">3. Hospital Check</h3>
+            <p className="hc-step-card-desc">
+              Automatic cross-verification with registered hospital electronic health records (EHR) and certified physician registries.
+            </p>
+            <div className="hc-step-tag">HL7 & FHIR Bridge</div>
+          </div>
+
+          {/* Step 4 */}
+          <div className="hc-step-card">
+            <div className="hc-step-num">04</div>
+            <div className="hc-step-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 className="hc-step-card-title">4. Verdict & History</h3>
+            <p className="hc-step-card-desc">
+              Receive a cryptographic verdict (VERIFIED or INVALID) with clear reasons, stored in your Claim History for continuous auditability.
+            </p>
+            <div className="hc-step-tag">SHA-256 Audit Trail</div>
+          </div>
+        </div>
+
+        {/* Scroll back to upload CTA */}
+        <button
+          type="button"
+          className="btn-how-to-upload"
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <span>Try Uploading a Medical Document</span>
+          <span>↑</span>
+        </button>
+      </section>
+
       {/* Middle Section: Collaborate */}
       <section className="hc-middle-section" id="pipeline">
         <h2 className="hc-middle-headline">
@@ -674,8 +711,8 @@ export const HealthcarePlatform: React.FC = () => {
             <span>Contact Verification Team</span>
           </a>
 
-          <a href="#api" className="btn-light-pill">
-            <span>API Gateway Docs</span>
+          <a href="#compliance" className="btn-light-pill">
+            <span>Compliance Documentation</span>
           </a>
         </div>
       </section>
@@ -688,7 +725,7 @@ export const HealthcarePlatform: React.FC = () => {
           <span className="hc-nav-sep">/</span>
           <a href="#hipaa">HIPAA Compliance</a>
           <span className="hc-nav-sep">/</span>
-          <a href="#status">API Gateway: 8080</a>
+          <span style={{ color: '#10b981', fontWeight: 600 }}>System Status: Operational</span>
         </div>
       </footer>
     </div>

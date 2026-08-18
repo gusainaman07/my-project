@@ -1,16 +1,16 @@
-/* Dashboard Page Styling in CareFlow Aesthetic */
 .dash-canvas {
   width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
+  min-height: 100vh;
+  margin: 0;
   background: var(--bg-canvas);
-  border-radius: var(--radius-outer);
-  padding: 2.5rem 2rem;
-  box-shadow: var(--shadow-pop);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0;
+  padding: 2.5rem 3.5rem;
+  box-shadow: none;
+  border: none;
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  box-sizing: border-box;
 }
 
 /* Header */

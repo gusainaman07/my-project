@@ -22,7 +22,7 @@ const TIMELINE_STEPS: TimelineStepConfig[] = [
   {
     id: 'upload',
     title: 'Document Uploaded',
-    description: 'Medical document received and stored securely via API Gateway.',
+    description: 'Medical document received and stored securely in HIPAA clinical vault.',
     getStepState: () => 'completed',
   },
   {
@@ -286,7 +286,7 @@ export const VerificationStatusScreen: React.FC<VerificationStatusScreenProps> =
             {isFetching ? (
               <>
                 <span className="spinner" style={{ width: '14px', height: '14px' }}></span>
-                Polling Gateway (3s)...
+                Checking Status (3s)...
               </>
             ) : (
               <>

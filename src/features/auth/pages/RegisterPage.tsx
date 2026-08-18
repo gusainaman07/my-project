@@ -25,7 +25,7 @@ export const RegisterPage: React.FC = () => {
     setError(null);
     try {
       await register({ name, email, organization, password });
-      navigate('/dashboard');
+      navigate('/');
     } catch (err: unknown) {
       const errObj = err as { message?: string };
       setError(errObj.message || 'Registration failed. Please try again.');
@@ -127,9 +127,6 @@ export const RegisterPage: React.FC = () => {
 
       <div className="auth-footer-link">
         Already registered? <Link to="/login">Sign In</Link>
-        <div style={{ marginTop: '0.75rem' }}>
-          <Link to="/" style={{ color: 'var(--text-muted)' }}>← Back to Verification Portal</Link>
-        </div>
       </div>
     </div>
   );

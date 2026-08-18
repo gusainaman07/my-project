@@ -23,7 +23,7 @@ export const LoginPage: React.FC = () => {
     setError(null);
     try {
       await login({ email, password });
-      navigate('/dashboard');
+      navigate('/');
     } catch (err: unknown) {
       const errObj = err as { message?: string };
       setError(errObj.message || 'Failed to authenticate. Please check your credentials.');
@@ -110,10 +110,7 @@ export const LoginPage: React.FC = () => {
       </div>
 
       <div className="auth-footer-link">
-        Don't have an account? <Link to="/register">Register Organization</Link>
-        <div style={{ marginTop: '0.75rem' }}>
-          <Link to="/" style={{ color: 'var(--text-muted)' }}>← Back to Verification Portal</Link>
-        </div>
+        Don&apos;t have an account? <Link to="/register">Register Organization</Link>
       </div>
     </div>
   );

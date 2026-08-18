@@ -84,7 +84,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({ onUploadSuccess 
       const errResponse = err as { response?: { data?: { message?: string } }; message?: string };
       const serverMsg = errResponse.response?.data?.message;
       setErrorMessage(
-        serverMsg || errResponse.message || 'Upload failed. Please ensure the API Gateway backend is running at http://localhost:8080'
+        serverMsg || errResponse.message || 'Upload failed. Please ensure the backend server is running.'
       );
     } finally {
       setIsUploading(false);

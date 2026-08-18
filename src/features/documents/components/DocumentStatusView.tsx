@@ -29,8 +29,8 @@ export const DocumentStatusView: React.FC<DocumentStatusViewProps> = ({ document
         <h1 className="upload-title" style={{ fontSize: '1.5rem', textAlign: 'center' }}>
           Document Submitted Successfully
         </h1>
-        <p className="upload-subtitle" style={{ textAlign: 'center' }}>
-          Your document is now routed through the API Gateway and queued for backend verification.
+        <p className="status-description">
+          Your document is now securely ingested and queued for verification.
         </p>
 
         <div className="status-grid">

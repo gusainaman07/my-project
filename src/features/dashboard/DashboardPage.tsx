@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { TopNavbar } from '../../components/TopNavbar';
 import { useAuth } from '../auth/AuthContext';
 import { getDocumentsList } from '../documents/documentApi';
-import type { MedicalDocument, DocumentStatus } from '../../types/document';
+import type { MedicalDocument } from '../../types/document';
 import { VerificationStatusScreen } from '../documents/components/VerificationStatusScreen';
 import './Dashboard.css';
 
@@ -56,7 +57,10 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="dash-canvas">
-      {/* Top Header */}
+      {/* Top Navbar */}
+      <TopNavbar />
+
+      {/* Header */}
       <header className="dash-header">
         <div className="dash-user-badge">
           <div className="dash-avatar">

@@ -34,7 +34,7 @@ export const DocumentDetailPage: React.FC = () => {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', gap: '1rem' }}>
         <span className="spinner" style={{ width: '28px', height: '28px', borderColor: '#0284c7', borderTopColor: 'transparent' }}></span>
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Fetching verification record from API Gateway...</div>
+        <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Fetching verification record...</div>
       </div>
     );
   }
